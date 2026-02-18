@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Sobre • LiteMc downloads{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4 p-lg-5">
+        <h1 class="h3 fw-bold mb-3">Sobre</h1>
+        <p class="text-secondary">
+          Projeto em Flask com autenticação (Flask-Login) e banco SQLite (Flask-SQLAlchemy).
+        </p>
+
+        <h2 class="h5 fw-semibold mt-4">Banco de dados</h2>
+        <p class="text-secondary mb-0">
+          O arquivo <code>site.db</code> é criado automaticamente na primeira execução, com um admin padrão.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

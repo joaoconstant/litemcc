@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Criar conta • LiteMc downloads{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4 p-lg-5">
+        <h1 class="h4 fw-bold mb-3">Criar conta</h1>
+        <form method="post" action="{{ url_for('register_post') }}" class="d-grid gap-3">
+          <div>
+            <label class="form-label">Usuário</label>
+            <input class="form-control" name="username" autocomplete="username" minlength="3" maxlength="40" required />
+          </div>
+          <div>
+            <label class="form-label">Senha</label>
+            <input class="form-control" name="password" type="password" autocomplete="new-password" minlength="6" required />
+          </div>
+          <div>
+            <label class="form-label">Confirmar senha</label>
+            <input class="form-control" name="password2" type="password" autocomplete="new-password" minlength="6" required />
+          </div>
+          <button class="btn btn-primary" type="submit">Criar conta</button>
+          <div class="text-center text-secondary small">
+            Já tem conta? <a href="{{ url_for('login') }}">Entrar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

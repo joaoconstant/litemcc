@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Downloads • LiteMc downloads{% endblock %}
+
+{% macro icon_for(filename) -%}
+  {%- set ext = (filename.rsplit('.', 1)[1] if '.' in filename else '').lower() -%}
+  {%- if ext in ['zip','rar','7z'] -%}
+    <svg class="mc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h7l3 3v17H7V2zm7 1.5V6h2.5L14 3.5zM9 8h6v2H9V8zm0 4h6v2H9v-2zm0 4h6v2H9v-2z"/></svg>
+  {%- elif ext in ['exe','apk','jar'] -%}
+    <svg class="mc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v2h-1v2h-2V4h-1V2zm-2 6h8l2 3v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9l2-3zm2 5v2h4v-2h-4z"/></svg>
+  {%- elif ext in ['pdf'] -%}
+    <svg class="mc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h7l3 3v17H7V2zm7 1.5V6h2.5L14 3.5zM9 9h6v2H9V9zm0 4h6v2H9v-2z"/></svg>
+  {%- elif ext in ['png','jpg','jpeg','webp'] -%}
+    <svg class="mc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h10V5H7zm2 11 2.2-3 1.6 2 2.2-3L17 17H9zm1-7a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>
+  {%- else -%}
+    <svg class="mc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h7l3 3v17H7V2zm7 1.5V6h2.5L14 3.5zM9 10h6v2H9v-2z"/></svg>
+  {%- endif -%}
+{%- endmacro %}
+
+{% block content %}
+<div class="mc-home-wrap">
+  <div class="mc-title text-center">
+    <h1 class="mc-title-main mb-2">Downloads</h1>
+    <div class="mc-subtitle text-secondary">Apenas usuários logados podem baixar.</div>
+  </div>
+
+  <div class="mc-panel mt-4">
+    <div class="mc-panel-inner">
+      <form class="d-flex gap-2 justify-content-center flex-wrap" method="get" action="{{ url_for('downloads') }}">
+        <input class="form-control" style="max-width: 360px;" type="search" name="q" value="{{ q }}" placeholder="Buscar arquivo..." />
+        <button class="btn mc-btn mc-btn-secondary" type="submit">Buscar</button>
+        {% if q %}
+          <a class="btn mc-btn mc-btn-secondary" href="{{ url_for('downloads') }}">Limpar</a>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+
+  <div class="mc-section mt-4">
+    {% if files|length == 0 %}
+      <div class="mc-empty text-center">
+        Nenhum arquivo encontrado.
+      </div>
+    {% else %}
+      <div class="row g-3">
+        {% for f in files %}
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="mc-file-card">
+              <div class="mc-file-top">
+                <div class="mc-file-ico">
+                  {{ icon_for(f.name) | safe }}
+                </div>
+                <div class="mc-file-meta">
+                  <div class="mc-file-name" title="{{ f.name }}">{{ f.name }}</div>
+                  <div class="mc-file-size text-secondary small">{{ f.size }}</div>
+                </div>
+              </div>
+
+              <div class="mc-file-actions mt-3">
+                <a class="btn mc-btn mc-btn-primary w-100" href="{{ url_for('download_file', filename=f.name) }}">
+                  Baixar
+                </a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
